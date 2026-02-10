@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask Todo (MySQL)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Todo List</h1>
+
+        <form method="POST">
+            <input type="text" name="task" placeholder="New task..." required>
+            <button type="submit">Add</button>
+        </form>
+
+        <ul>
+            {% if todos %}
+                {% for todo in todos %}
+                    <li>
+                        {{ todo.task }}
+                        <a href="{{ url_for('delete', id=todo.id) }}">✖</a>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li>No tasks yet 🎉</li>
+            {% endif %}
+        </ul>
+    </div>
+</body>
+</html>
